@@ -1,0 +1,72 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Hello, {{ auth.user()?.userName }}</h1>
+      <p>
+        Your permissions update live — no refresh or re-login needed when an administrator changes
+        your role.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="surface-card">
+      <h2>
+        Effective permissions <p-tag [value]="grants().length.toString()" severity="secondary" />
+      </h2>
+      @if (grants().length === 0) {
+        <p class="muted">
+          No role assigned yet. Ask an administrator to assign a role or role group.
+        </p>
+      } @else {
+        <ul class="grants">
+          @for (g of grants(); track g.key) {
+            <li>
+              <span class="mono">{{ g.key }}</span
+              ><p-tag [value]="g.scope" severity="info" />
+            </li>
+          }
+        </ul>
+      }
+      <div class="try">
+        <p-button
+          label="Try: update proforma invoice"
+          icon="pi pi-pencil"
+          severity="secondary"
+          [outlined]="true"
+          [loading]="testing()"
+          (onClick)="tryUpdateInvoice()"
+        />
+        <small class="muted"
+          >Needs <span class="mono">{{ Permissions.ProformaInvoiceUpdate }}</span>. Result:
+          {{ auth.can(Permissions.ProformaInvoiceUpdate) ? 'allowed' : 'denied' }}</small
+        >
+      </div>
+    </section>
+
+    <section class="surface-card">
+      <h2>Live activity</h2>
+      @if (realtime.activity().length === 0) {
+        <p class="muted">Waiting for realtime events…</p>
+      } @else {
+        <ul class="feed">
+          @for (item of realtime.activity(); track item.id) {
+            <li>
+              <i
+                [class]="
+                  item.kind === 'permissions'
+                    ? 'pi pi-key'
+                    : item.kind === 'entity'
+                      ? 'pi pi-refresh'
+                      : 'pi pi-bolt'
+                "
+              ></i>
+              <span>{{ item.text }}</span>
+              <time class="muted">{{ item.at | date: 'HH:mm:ss' }}</time>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</div>

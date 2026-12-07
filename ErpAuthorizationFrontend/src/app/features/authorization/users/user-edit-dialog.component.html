@@ -1,0 +1,87 @@
+<p-dialog
+  [header]="'Edit · ' + (user()?.userName ?? '')"
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="{ width: '30rem' }"
+  [draggable]="false"
+>
+  @if (auth.can(Permissions.UserUpdate)) {
+    <form
+      [formGroup]="statusForm"
+      (ngSubmit)="saveStatus()"
+      class="form-grid"
+      style="grid-template-columns: 1fr; margin-bottom: 1.5rem"
+    >
+      <div class="field">
+        <label for="isActive">Account active</label>
+        <p-toggleswitch inputId="isActive" formControlName="isActive" />
+        @if (isSelf()) {
+          <small class="hint">You cannot deactivate your own account.</small>
+        } @else {
+          <small class="hint">Deactivating signs the user out of every device immediately.</small>
+        }
+      </div>
+      <div class="actions">
+        <p-button
+          type="submit"
+          label="Save status"
+          icon="pi pi-check"
+          [loading]="busyStatus()"
+          [disabled]="statusForm.pristine || isSelf()"
+        />
+      </div>
+    </form>
+  }
+
+  @if (auth.can(Permissions.UserResetPassword)) {
+    <form
+      [formGroup]="passwordForm"
+      (ngSubmit)="resetPassword()"
+      novalidate
+      class="form-grid"
+      style="grid-template-columns: 1fr"
+    >
+      <h3 style="margin: 0; font-size: 1rem">Reset password</h3>
+      <div class="field">
+        <label for="resetPwd">New password</label>
+        <p-password
+          inputId="resetPwd"
+          formControlName="newPassword"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+          autocomplete="new-password"
+        />
+        @if (passwordError(); as e) {
+          <small class="error">{{ e }}</small>
+        }
+      </div>
+      <div class="field">
+        <label for="resetPwd2">Confirm password</label>
+        <p-password
+          inputId="resetPwd2"
+          formControlName="confirmPassword"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+          autocomplete="new-password"
+        />
+        @if (passwordForm.hasError('mismatch') && passwordForm.controls.confirmPassword.touched) {
+          <small class="error">Passwords do not match.</small>
+        }
+      </div>
+      <small class="hint"
+        >The user is signed out on all devices and must use the new password.</small
+      >
+      <div class="actions">
+        <p-button
+          type="submit"
+          label="Reset password"
+          icon="pi pi-key"
+          severity="warn"
+          [loading]="busyPassword()"
+        />
+      </div>
+    </form>
+  }
+</p-dialog>

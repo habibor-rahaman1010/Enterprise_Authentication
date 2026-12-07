@@ -1,0 +1,65 @@
+@if (loading.active()) {
+  <p-progressbar class="top-progress" mode="indeterminate" [style]="{ height: '3px' }" />
+}
+
+<div class="shell" [class.shell--open]="sidebarOpen()">
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="brand"><i class="pi pi-building"></i><span>ERP Console</span></div>
+
+    <nav>
+      @for (group of groups(); track group.label) {
+        <div class="nav-group">
+          <div class="nav-group__label">{{ group.label }}</div>
+          @for (item of group.items; track item.route) {
+            <a
+              class="nav-link"
+              [routerLink]="item.route"
+              routerLinkActive="nav-link--active"
+              (click)="closeSidebar()"
+            >
+              <i [class]="item.icon"></i><span>{{ item.label }}</span>
+            </a>
+          }
+        </div>
+      }
+    </nav>
+  </aside>
+  <div class="backdrop" (click)="closeSidebar()"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <p-button
+        class="menu-btn"
+        icon="pi pi-bars"
+        [text]="true"
+        [rounded]="true"
+        severity="secondary"
+        aria-label="Toggle menu"
+        (onClick)="toggleSidebar()"
+      />
+      <div class="spacer"></div>
+
+      <p-tag
+        [value]="statusView().label"
+        [severity]="statusView().severity"
+        [icon]="statusView().icon"
+      />
+      <app-theme-toggle />
+
+      <div class="user">
+        <p-avatar [label]="initials()" shape="circle" />
+        <span class="user__name">{{ auth.user()?.userName }}</span>
+      </div>
+      <p-button
+        icon="pi pi-sign-out"
+        [text]="true"
+        [rounded]="true"
+        severity="secondary"
+        aria-label="Sign out"
+        (onClick)="logout()"
+      />
+    </header>
+
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>

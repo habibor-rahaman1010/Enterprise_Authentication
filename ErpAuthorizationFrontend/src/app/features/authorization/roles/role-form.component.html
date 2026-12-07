@@ -1,0 +1,92 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>{{ isEdit ? 'Edit role' : 'New role' }}</h1>
+      <p>Changes apply to every assigned user immediately.</p>
+    </div>
+    <p-button
+      label="Back"
+      icon="pi pi-arrow-left"
+      [text]="true"
+      severity="secondary"
+      routerLink="/authorization/roles"
+    />
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate class="page">
+    <div class="surface-card form-grid">
+      <div class="field">
+        <label for="roleCode">Role code</label>
+        <input
+          pInputText
+          id="roleCode"
+          formControlName="roleCode"
+          placeholder="SALES_MANAGER"
+          [fluid]="true"
+        />
+        @if (form.controls.roleCode.touched && form.controls.roleCode.invalid) {
+          <small class="error">
+            @if (form.controls.roleCode.hasError('required')) {
+              Role code is required.
+            } @else if (form.controls.roleCode.hasError('pattern')) {
+              Use letters, digits, “_”, “-” or “.” only.
+            } @else {
+              Role code is too long.
+            }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="roleName">Role name</label>
+        <input pInputText id="roleName" formControlName="roleName" [fluid]="true" />
+        @if (form.controls.roleName.touched && form.controls.roleName.invalid) {
+          <small class="error">Role name is required (max 150 characters).</small>
+        }
+      </div>
+
+      <div class="field field--full">
+        <label for="description">Description</label>
+        <textarea
+          pTextarea
+          id="description"
+          formControlName="description"
+          rows="2"
+          [fluid]="true"
+        ></textarea>
+      </div>
+
+      @if (isEdit) {
+        <div class="field">
+          <label for="isActive">Active</label>
+          <p-toggleswitch inputId="isActive" formControlName="isActive" />
+          <small class="hint">Inactive roles grant no permissions to assigned users.</small>
+        </div>
+      }
+    </div>
+
+    <div class="surface-card">
+      <h2 style="margin: 0 0 1rem; font-size: 1.05rem">Permissions &amp; data scope</h2>
+      @if (loading()) {
+        <p class="muted">Loading role…</p>
+      }
+      <app-permission-matrix formControlName="permissions" />
+    </div>
+
+    <div class="actions">
+      <p-button
+        label="Cancel"
+        severity="secondary"
+        [outlined]="true"
+        routerLink="/authorization/roles"
+      />
+      <p-button
+        type="submit"
+        [label]="isEdit ? 'Save changes' : 'Create role'"
+        icon="pi pi-check"
+        [loading]="saving()"
+        [disabled]="loading()"
+      />
+    </div>
+  </form>
+</div>

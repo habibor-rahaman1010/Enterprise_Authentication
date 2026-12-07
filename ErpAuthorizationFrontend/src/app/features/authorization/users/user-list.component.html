@@ -1,0 +1,133 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Users</h1>
+      <p>
+        Create users, control their access and sign-in status. Changes reach the user's browser in
+        real time.
+      </p>
+    </div>
+    @if (auth.can(Permissions.UserCreate)) {
+      <p-button label="New user" icon="pi pi-user-plus" (onClick)="createVisible.set(true)" />
+    }
+  </div>
+
+  <div class="surface-card">
+    <div class="toolbar">
+      <p-iconfield class="grow">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="search"
+          placeholder="Search user name"
+          [formControl]="search"
+          [fluid]="true"
+        />
+      </p-iconfield>
+      <p-select
+        [options]="statusOptions"
+        optionLabel="label"
+        optionValue="value"
+        [formControl]="status"
+      />
+    </div>
+
+    <p-table
+      [value]="list.items()"
+      [lazy]="true"
+      (onLazyLoad)="list.onLazyLoad($event)"
+      [loading]="list.loading()"
+      [paginator]="true"
+      [rows]="list.query().pageSize"
+      [first]="list.first()"
+      [totalRecords]="list.totalCount()"
+      [rowsPerPageOptions]="[10, 20, 50, 100]"
+      dataKey="id"
+      [tableStyle]="{ 'min-width': '48rem' }"
+      currentPageReportTemplate="{first}–{last} of {totalRecords}"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template #header
+        ><tr>
+          <th>User</th>
+          <th>Status</th>
+          <th>Access</th>
+          <th>Created</th>
+          <th style="width: 11rem"></th></tr
+      ></ng-template>
+      <ng-template #body let-u>
+        <tr>
+          <td>
+            {{ u.userName }}
+            @if (isSelf(u)) {
+              <p-tag value="You" severity="secondary" />
+            }
+          </td>
+          <td>
+            <p-tag
+              [value]="u.isActive ? 'Active' : 'Inactive'"
+              [severity]="u.isActive ? 'success' : 'secondary'"
+            />
+          </td>
+          <td>
+            @if (u.roleName) {
+              <p-tag [value]="u.roleName" severity="info" icon="pi pi-shield" />
+            } @else if (u.roleGroupName) {
+              <p-tag [value]="u.roleGroupName" severity="contrast" icon="pi pi-sitemap" />
+            } @else {
+              <span class="muted">No access</span>
+            }
+          </td>
+          <td class="muted">{{ u.createdAt | date: 'mediumDate' }}</td>
+          <td>
+            <div class="actions" style="justify-content: flex-start; flex-wrap: nowrap">
+              <p-button
+                icon="pi pi-shield"
+                [text]="true"
+                [rounded]="true"
+                severity="secondary"
+                aria-label="Manage access"
+                (onClick)="openAssignment(u)"
+              />
+              @if (canEdit()) {
+                <p-button
+                  icon="pi pi-user-edit"
+                  [text]="true"
+                  [rounded]="true"
+                  severity="secondary"
+                  aria-label="Edit user"
+                  (onClick)="openEdit(u)"
+                />
+              }
+              @if (auth.can(Permissions.UserDelete) && !isSelf(u)) {
+                <p-button
+                  icon="pi pi-trash"
+                  [text]="true"
+                  [rounded]="true"
+                  severity="danger"
+                  aria-label="Delete user"
+                  (onClick)="confirmDelete(u)"
+                />
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage
+        ><tr>
+          <td colspan="5" class="muted" style="text-align: center; padding: 2rem">
+            No users found.
+          </td>
+        </tr></ng-template
+      >
+    </p-table>
+  </div>
+</div>
+
+<app-user-assignment-dialog
+  [user]="selected()"
+  [(visible)]="assignmentVisible"
+  (saved)="list.load()"
+/>
+<app-user-edit-dialog [user]="selected()" [(visible)]="editVisible" (saved)="list.load()" />
+<app-user-create-dialog [(visible)]="createVisible" (saved)="list.load()" />

@@ -1,0 +1,81 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>{{ isEdit ? 'Edit role group' : 'New role group' }}</h1>
+      <p>Members of the group receive the union of all selected roles.</p>
+    </div>
+    <p-button
+      label="Back"
+      icon="pi pi-arrow-left"
+      [text]="true"
+      severity="secondary"
+      routerLink="/authorization/role-groups"
+    />
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate class="page">
+    <div class="surface-card form-grid">
+      <div class="field">
+        <label for="groupCode">Group code</label>
+        <input
+          pInputText
+          id="groupCode"
+          formControlName="groupCode"
+          placeholder="SALES_AND_ACCOUNTS"
+          [fluid]="true"
+        />
+        @if (form.controls.groupCode.touched && form.controls.groupCode.invalid) {
+          <small class="error">Group code is required (letters, digits, “_”, “-”, “.”).</small>
+        }
+      </div>
+      <div class="field">
+        <label for="groupName">Group name</label>
+        <input pInputText id="groupName" formControlName="groupName" [fluid]="true" />
+        @if (form.controls.groupName.touched && form.controls.groupName.invalid) {
+          <small class="error">Group name is required.</small>
+        }
+      </div>
+      <div class="field field--full">
+        <label for="roleIds">Roles</label>
+        <p-multiselect
+          inputId="roleIds"
+          formControlName="roleIds"
+          [options]="roles()"
+          optionLabel="roleName"
+          optionValue="id"
+          display="chip"
+          [filter]="true"
+          filterBy="roleName,roleCode"
+          placeholder="Select one or more roles"
+          [fluid]="true"
+          appendTo="body"
+        />
+        @if (form.controls.roleIds.touched && form.controls.roleIds.invalid) {
+          <small class="error">Select at least one role.</small>
+        }
+      </div>
+      @if (isEdit) {
+        <div class="field">
+          <label for="isActive">Active</label>
+          <p-toggleswitch inputId="isActive" formControlName="isActive" />
+        </div>
+      }
+    </div>
+
+    <div class="actions">
+      <p-button
+        label="Cancel"
+        severity="secondary"
+        [outlined]="true"
+        routerLink="/authorization/role-groups"
+      />
+      <p-button
+        type="submit"
+        [label]="isEdit ? 'Save changes' : 'Create group'"
+        icon="pi pi-check"
+        [loading]="saving()"
+        [disabled]="loading()"
+      />
+    </div>
+  </form>
+</div>

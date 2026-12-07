@@ -1,0 +1,90 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Roles</h1>
+      <p>Roles bundle permissions and the data scope each permission applies to.</p>
+    </div>
+    @if (auth.can(Permissions.RoleCreate)) {
+      <p-button label="New role" icon="pi pi-plus" (onClick)="create()" />
+    }
+  </div>
+
+  <div class="surface-card">
+    <div class="toolbar">
+      <p-iconfield class="grow">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="search"
+          placeholder="Search code, name or description"
+          [formControl]="search"
+          [fluid]="true"
+        />
+      </p-iconfield>
+      <p-select
+        [options]="statusOptions"
+        optionLabel="label"
+        optionValue="value"
+        [formControl]="status"
+      />
+    </div>
+
+    <p-table
+      [value]="list.items()"
+      [lazy]="true"
+      (onLazyLoad)="list.onLazyLoad($event)"
+      [loading]="list.loading()"
+      [paginator]="true"
+      [rows]="list.query().pageSize"
+      [first]="list.first()"
+      [totalRecords]="list.totalCount()"
+      [rowsPerPageOptions]="[10, 20, 50, 100]"
+      dataKey="id"
+      [tableStyle]="{ 'min-width': '44rem' }"
+      currentPageReportTemplate="{first}–{last} of {totalRecords}"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template #header>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th style="width: 5rem"></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-role>
+        <tr>
+          <td class="mono">{{ role.roleCode }}</td>
+          <td>{{ role.roleName }}</td>
+          <td class="muted">{{ role.description || '—' }}</td>
+          <td>
+            <p-tag
+              [value]="role.isActive ? 'Active' : 'Inactive'"
+              [severity]="role.isActive ? 'success' : 'secondary'"
+            />
+          </td>
+          <td>
+            @if (auth.can(Permissions.RoleUpdate)) {
+              <p-button
+                icon="pi pi-pencil"
+                [text]="true"
+                [rounded]="true"
+                severity="secondary"
+                aria-label="Edit role"
+                (onClick)="edit(role.id)"
+              />
+            }
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage
+        ><tr>
+          <td colspan="5" class="muted" style="text-align: center; padding: 2rem">
+            No roles found.
+          </td>
+        </tr></ng-template
+      >
+    </p-table>
+  </div>
+</div>

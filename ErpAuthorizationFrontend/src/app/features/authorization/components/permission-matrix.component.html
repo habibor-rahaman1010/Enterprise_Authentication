@@ -1,0 +1,82 @@
+<div class="toolbar">
+  <p-iconfield class="grow">
+    <p-inputicon class="pi pi-search" />
+    <input
+      pInputText
+      type="search"
+      placeholder="Filter permissions"
+      [ngModel]="filter()"
+      (ngModelChange)="filter.set($event)"
+      [ngModelOptions]="{ standalone: true }"
+      [fluid]="true"
+    />
+  </p-iconfield>
+  <span class="muted">{{ selectedCount() }} selected</span>
+</div>
+
+<p-table
+  [value]="visible()"
+  [loading]="loading()"
+  dataKey="id"
+  [scrollable]="true"
+  scrollHeight="420px"
+  [tableStyle]="{ 'min-width': '40rem' }"
+>
+  <ng-template #header>
+    <tr>
+      <th style="width: 3rem">
+        <p-checkbox
+          [binary]="true"
+          [ngModel]="allVisibleSelected()"
+          (ngModelChange)="toggleAllVisible($event)"
+          [ngModelOptions]="{ standalone: true }"
+          [disabled]="disabled()"
+          ariaLabel="Select all visible"
+        />
+      </th>
+      <th>Module</th>
+      <th>Resource</th>
+      <th>Action</th>
+      <th style="width: 11rem">Data scope</th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-p>
+    <tr>
+      <td>
+        <p-checkbox
+          [binary]="true"
+          [ngModel]="isSelected(p.id)"
+          (ngModelChange)="toggle(p.id, $event)"
+          [ngModelOptions]="{ standalone: true }"
+          [disabled]="disabled()"
+          [ariaLabel]="'Select ' + p.permissionKey"
+        />
+      </td>
+      <td>{{ p.moduleName }}</td>
+      <td>{{ p.resourceName }}</td>
+      <td>
+        {{ p.actionName }}
+        <div class="mono muted">{{ p.permissionKey }}</div>
+      </td>
+      <td>
+        <p-select
+          [options]="scopes"
+          [ngModel]="scopeOf(p.id)"
+          (ngModelChange)="setScope(p.id, $event)"
+          [ngModelOptions]="{ standalone: true }"
+          [disabled]="disabled() || !isSelected(p.id)"
+          appendTo="body"
+          size="small"
+          [fluid]="true"
+        />
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template #emptymessage
+    ><tr>
+      <td colspan="5" class="muted" style="text-align: center; padding: 1.5rem">
+        No permissions found.
+      </td>
+    </tr></ng-template
+  >
+</p-table>

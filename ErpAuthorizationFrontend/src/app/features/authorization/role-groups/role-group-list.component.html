@@ -1,0 +1,87 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Role groups</h1>
+      <p>A role group gives a user the combined permissions of several roles.</p>
+    </div>
+    @if (auth.can(Permissions.RoleGroupCreate)) {
+      <p-button label="New role group" icon="pi pi-plus" (onClick)="create()" />
+    }
+  </div>
+
+  <div class="surface-card">
+    <div class="toolbar">
+      <p-iconfield class="grow">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="search"
+          placeholder="Search code or name"
+          [formControl]="search"
+          [fluid]="true"
+        />
+      </p-iconfield>
+      <p-select
+        [options]="statusOptions"
+        optionLabel="label"
+        optionValue="value"
+        [formControl]="status"
+      />
+    </div>
+
+    <p-table
+      [value]="list.items()"
+      [lazy]="true"
+      (onLazyLoad)="list.onLazyLoad($event)"
+      [loading]="list.loading()"
+      [paginator]="true"
+      [rows]="list.query().pageSize"
+      [first]="list.first()"
+      [totalRecords]="list.totalCount()"
+      [rowsPerPageOptions]="[10, 20, 50, 100]"
+      dataKey="id"
+      [tableStyle]="{ 'min-width': '40rem' }"
+      currentPageReportTemplate="{first}–{last} of {totalRecords}"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template #header
+        ><tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th style="width: 5rem"></th></tr
+      ></ng-template>
+      <ng-template #body let-group>
+        <tr>
+          <td class="mono">{{ group.groupCode }}</td>
+          <td>{{ group.groupName }}</td>
+          <td>
+            <p-tag
+              [value]="group.isActive ? 'Active' : 'Inactive'"
+              [severity]="group.isActive ? 'success' : 'secondary'"
+            />
+          </td>
+          <td>
+            @if (auth.can(Permissions.RoleGroupUpdate)) {
+              <p-button
+                icon="pi pi-pencil"
+                [text]="true"
+                [rounded]="true"
+                severity="secondary"
+                aria-label="Edit role group"
+                (onClick)="edit(group.id)"
+              />
+            }
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage
+        ><tr>
+          <td colspan="4" class="muted" style="text-align: center; padding: 2rem">
+            No role groups found.
+          </td>
+        </tr></ng-template
+      >
+    </p-table>
+  </div>
+</div>
