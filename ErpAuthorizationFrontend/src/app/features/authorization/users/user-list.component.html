@@ -1,8 +1,8 @@
-<div class="page">
-  <div class="page-header">
+<div class="mx-auto flex max-w-7xl flex-col gap-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h1>Users</h1>
-      <p>
+      <h1 class="text-2xl font-semibold">Users</h1>
+      <p class="mt-1 text-sm text-muted-color">
         Create users, control their access and sign-in status. Changes reach the user's browser in
         real time.
       </p>
@@ -12,9 +12,9 @@
     }
   </div>
 
-  <div class="surface-card">
-    <div class="toolbar">
-      <p-iconfield class="grow">
+  <div class="rounded-border border border-surface bg-surface-0 p-5 dark:bg-surface-900">
+    <div class="mb-4 flex flex-wrap items-center gap-3">
+      <p-iconfield class="grow basis-60">
         <p-inputicon class="pi pi-search" />
         <input
           pInputText
@@ -33,10 +33,11 @@
     </div>
 
     <p-table
-      [value]="list.items()"
+      [value]="list.displayItems()"
       [lazy]="true"
       (onLazyLoad)="list.onLazyLoad($event)"
       [loading]="list.loading()"
+      [showLoader]="false"
       [paginator]="true"
       [rows]="list.query().pageSize"
       [first]="list.first()"
@@ -53,7 +54,7 @@
           <th>Status</th>
           <th>Access</th>
           <th>Created</th>
-          <th style="width: 11rem"></th></tr
+          <th class="w-44"></th></tr
       ></ng-template>
       <ng-template #body let-u>
         <tr>
@@ -75,12 +76,12 @@
             } @else if (u.roleGroupName) {
               <p-tag [value]="u.roleGroupName" severity="contrast" icon="pi pi-sitemap" />
             } @else {
-              <span class="muted">No access</span>
+              <span class="text-muted-color">No access</span>
             }
           </td>
-          <td class="muted">{{ u.createdAt | date: 'mediumDate' }}</td>
+          <td class="text-muted-color">{{ u.createdAt | date: 'mediumDate' }}</td>
           <td>
-            <div class="actions" style="justify-content: flex-start; flex-wrap: nowrap">
+            <div class="flex flex-nowrap justify-start gap-2">
               <p-button
                 icon="pi pi-shield"
                 [text]="true"
@@ -113,11 +114,20 @@
           </td>
         </tr>
       </ng-template>
+      <ng-template #loadingbody>
+        @for (row of list.skeletonRows(); track row) {
+          <tr>
+            <td appSkeletonCell></td>
+            <td appSkeletonCell="pill"></td>
+            <td appSkeletonCell="pill"></td>
+            <td appSkeletonCell></td>
+            <td appSkeletonCell="buttons" [count]="3"></td>
+          </tr>
+        }
+      </ng-template>
       <ng-template #emptymessage
         ><tr>
-          <td colspan="5" class="muted" style="text-align: center; padding: 2rem">
-            No users found.
-          </td>
+          <td colspan="5" class="p-8 text-center text-muted-color">No users found.</td>
         </tr></ng-template
       >
     </p-table>

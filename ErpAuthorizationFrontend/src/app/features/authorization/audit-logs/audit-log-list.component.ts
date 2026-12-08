@@ -14,6 +14,7 @@ import { Tag } from 'primeng/tag';
 import { AuthorizationRealtimeService } from '../../../core/realtime/authorization-realtime.service';
 import { AuditLogQuery } from '../../../shared/models/paged.models';
 import { AuditLogItem } from '../models/authorization.models';
+import { SkeletonCellComponent } from '../../../shared/components/skeleton-cell.component';
 import { pagedList } from '../../../shared/utils/paged-list';
 import { AuditLogApi } from '../data-access/audit-log-api.service';
 
@@ -25,6 +26,7 @@ type TagSeverity = 'success' | 'info' | 'warn' | 'danger' | 'secondary';
     DatePipe,
     ReactiveFormsModule,
     TableModule,
+    SkeletonCellComponent,
     Button,
     Tag,
     InputText,

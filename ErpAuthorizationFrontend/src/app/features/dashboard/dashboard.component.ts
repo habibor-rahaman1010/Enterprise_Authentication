@@ -12,7 +12,6 @@ import { DemoApi } from './data-access/demo-api.service';
   selector: 'app-dashboard',
   imports: [DatePipe, Button, Tag],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardComponent {

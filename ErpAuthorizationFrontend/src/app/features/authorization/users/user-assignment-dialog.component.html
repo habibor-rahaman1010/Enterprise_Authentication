@@ -5,15 +5,9 @@
   [style]="{ width: '30rem' }"
   [draggable]="false"
 >
-  <form
-    [formGroup]="form"
-    (ngSubmit)="save()"
-    novalidate
-    class="form-grid"
-    style="grid-template-columns: 1fr"
-  >
-    <div class="field">
-      <label>Assign by</label>
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate class="flex flex-col gap-5">
+    <div class="flex flex-col gap-1.5">
+      <label class="text-sm font-medium">Assign by</label>
       <p-selectbutton
         [options]="typeOptions"
         formControlName="type"
@@ -24,8 +18,8 @@
     </div>
 
     @if (form.controls.type.value === 'role') {
-      <div class="field">
-        <label for="roleId">Role</label>
+      <div class="flex flex-col gap-1.5">
+        <label for="roleId" class="text-sm font-medium">Role</label>
         <p-select
           inputId="roleId"
           formControlName="roleId"
@@ -39,12 +33,12 @@
           appendTo="body"
         />
         @if (form.controls.roleId.touched && form.controls.roleId.invalid) {
-          <small class="error">Select a role.</small>
+          <small class="text-xs text-red-500">Select a role.</small>
         }
       </div>
     } @else {
-      <div class="field">
-        <label for="roleGroupId">Role group</label>
+      <div class="flex flex-col gap-1.5">
+        <label for="roleGroupId" class="text-sm font-medium">Role group</label>
         <p-select
           inputId="roleGroupId"
           formControlName="roleGroupId"
@@ -58,16 +52,16 @@
           appendTo="body"
         />
         @if (form.controls.roleGroupId.touched && form.controls.roleGroupId.invalid) {
-          <small class="error">Select a role group.</small>
+          <small class="text-xs text-red-500">Select a role group.</small>
         }
       </div>
     }
-    <small class="hint muted"
+    <small class="text-xs text-muted-color"
       >A user has exactly one direct role <em>or</em> one role group. The user's access updates in
       real time.</small
     >
 
-    <div class="actions" style="justify-content: space-between">
+    <div class="flex flex-wrap justify-between gap-2">
       <p-button
         type="button"
         label="Remove access"
@@ -78,7 +72,7 @@
         [loading]="busy()"
         (onClick)="confirmRemove()"
       />
-      <div class="actions">
+      <div class="flex flex-wrap justify-end gap-2">
         <p-button
           type="button"
           label="Cancel"

@@ -1,20 +1,32 @@
 @if (loading.active()) {
-  <p-progressbar class="top-progress" mode="indeterminate" [style]="{ height: '3px' }" />
+  <p-progressbar
+    class="fixed inset-x-0 top-0 z-[2000]"
+    mode="indeterminate"
+    [style]="{ height: '3px' }"
+  />
 }
 
-<div class="shell" [class.shell--open]="sidebarOpen()">
-  <aside class="sidebar" aria-label="Main navigation">
-    <div class="brand"><i class="pi pi-building"></i><span>ERP Console</span></div>
+<div class="grid min-h-screen lg:grid-cols-[260px_1fr]">
+  <aside
+    aria-label="Main navigation"
+    class="top-0 h-screen overflow-y-auto border-r border-surface bg-surface-0 px-3 py-4 max-lg:fixed max-lg:left-0 max-lg:z-[1100] max-lg:w-[260px] max-lg:transition-transform max-lg:duration-200 lg:sticky dark:bg-surface-900"
+    [class]="sidebarOpen() ? '' : 'max-lg:-translate-x-full'"
+  >
+    <div class="flex items-center gap-2.5 px-3 pt-2 pb-5 text-lg font-bold text-primary">
+      <i class="pi pi-building"></i><span>ERP Console</span>
+    </div>
 
     <nav>
       @for (group of groups(); track group.label) {
-        <div class="nav-group">
-          <div class="nav-group__label">{{ group.label }}</div>
+        <div class="mb-4">
+          <div class="px-3 py-1 text-[0.7rem] tracking-[0.08em] text-muted-color uppercase">
+            {{ group.label }}
+          </div>
           @for (item of group.items; track item.route) {
             <a
-              class="nav-link"
+              class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.925rem] text-color no-underline not-[.active]:hover:bg-emphasis"
               [routerLink]="item.route"
-              routerLinkActive="nav-link--active"
+              routerLinkActive="active bg-highlight font-semibold"
               (click)="closeSidebar()"
             >
               <i [class]="item.icon"></i><span>{{ item.label }}</span>
@@ -24,12 +36,16 @@
       }
     </nav>
   </aside>
-  <div class="backdrop" (click)="closeSidebar()"></div>
+  @if (sidebarOpen()) {
+    <div class="fixed inset-0 z-[1050] bg-black/45 lg:hidden" (click)="closeSidebar()"></div>
+  }
 
-  <div class="main">
-    <header class="topbar">
+  <div class="flex min-w-0 flex-col">
+    <header
+      class="sticky top-0 z-10 flex items-center gap-2 border-b border-surface bg-surface-0 px-5 py-2.5 dark:bg-surface-900"
+    >
       <p-button
-        class="menu-btn"
+        class="lg:hidden"
         icon="pi pi-bars"
         [text]="true"
         [rounded]="true"
@@ -37,7 +53,7 @@
         aria-label="Toggle menu"
         (onClick)="toggleSidebar()"
       />
-      <div class="spacer"></div>
+      <div class="flex-1"></div>
 
       <p-tag
         [value]="statusView().label"
@@ -46,9 +62,9 @@
       />
       <app-theme-toggle />
 
-      <div class="user">
+      <div class="ml-2 flex items-center gap-2">
         <p-avatar [label]="initials()" shape="circle" />
-        <span class="user__name">{{ auth.user()?.userName }}</span>
+        <span class="font-medium max-lg:hidden">{{ auth.user()?.userName }}</span>
       </div>
       <p-button
         icon="pi pi-sign-out"
@@ -60,6 +76,6 @@
       />
     </header>
 
-    <main class="content"><router-outlet /></main>
+    <main class="px-5 pt-6 pb-12"><router-outlet /></main>
   </div>
 </div>

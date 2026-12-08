@@ -5,15 +5,9 @@
   [style]="{ width: '32rem' }"
   [draggable]="false"
 >
-  <form
-    [formGroup]="form"
-    (ngSubmit)="save()"
-    novalidate
-    class="form-grid"
-    style="grid-template-columns: 1fr"
-  >
-    <div class="field">
-      <label for="newUserName">User name</label>
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate class="flex flex-col gap-5">
+    <div class="flex flex-col gap-1.5">
+      <label for="newUserName" class="text-sm font-medium">User name</label>
       <input
         pInputText
         id="newUserName"
@@ -22,14 +16,16 @@
         [fluid]="true"
       />
       @if (userNameErrorText(form.controls.userName); as message) {
-        <small class="error">{{ message }}</small>
+        <small class="text-xs text-red-500">{{ message }}</small>
       } @else {
-        <small class="hint">3–150 characters: letters, digits and . _ @ -</small>
+        <small class="text-xs text-muted-color"
+          >3–150 characters: letters, digits and . _ @ -</small
+        >
       }
     </div>
 
-    <div class="field">
-      <label for="newPassword">Password</label>
+    <div class="flex flex-col gap-1.5">
+      <label for="newPassword" class="text-sm font-medium">Password</label>
       <p-password
         inputId="newPassword"
         formControlName="password"
@@ -39,16 +35,16 @@
         autocomplete="new-password"
       />
       @if (passwordError(); as e) {
-        <small class="error">{{ e }}</small>
+        <small class="text-xs text-red-500">{{ e }}</small>
       } @else {
-        <small class="hint"
+        <small class="text-xs text-muted-color"
           >Min 8 characters with an upper-case letter, a lower-case letter and a digit.</small
         >
       }
     </div>
 
-    <div class="field">
-      <label for="confirmPassword">Confirm password</label>
+    <div class="flex flex-col gap-1.5">
+      <label for="confirmPassword" class="text-sm font-medium">Confirm password</label>
       <p-password
         inputId="confirmPassword"
         formControlName="confirmPassword"
@@ -58,12 +54,12 @@
         autocomplete="new-password"
       />
       @if (form.hasError('mismatch') && form.controls.confirmPassword.touched) {
-        <small class="error">Passwords do not match.</small>
+        <small class="text-xs text-red-500">Passwords do not match.</small>
       }
     </div>
 
-    <div class="field">
-      <label>Initial access</label>
+    <div class="flex flex-col gap-1.5">
+      <label class="text-sm font-medium">Initial access</label>
       <p-selectbutton
         [options]="typeOptions()"
         formControlName="accessType"
@@ -74,8 +70,8 @@
     </div>
 
     @if (form.controls.accessType.value === 'role') {
-      <div class="field">
-        <label for="createRole">Role</label>
+      <div class="flex flex-col gap-1.5">
+        <label for="createRole" class="text-sm font-medium">Role</label>
         <p-select
           inputId="createRole"
           formControlName="roleId"
@@ -88,12 +84,12 @@
           appendTo="body"
         />
         @if (form.controls.roleId.touched && form.controls.roleId.invalid) {
-          <small class="error">Select a role.</small>
+          <small class="text-xs text-red-500">Select a role.</small>
         }
       </div>
     } @else if (form.controls.accessType.value === 'group') {
-      <div class="field">
-        <label for="createGroup">Role group</label>
+      <div class="flex flex-col gap-1.5">
+        <label for="createGroup" class="text-sm font-medium">Role group</label>
         <p-select
           inputId="createGroup"
           formControlName="roleGroupId"
@@ -106,12 +102,12 @@
           appendTo="body"
         />
         @if (form.controls.roleGroupId.touched && form.controls.roleGroupId.invalid) {
-          <small class="error">Select a role group.</small>
+          <small class="text-xs text-red-500">Select a role group.</small>
         }
       </div>
     }
 
-    <div class="actions">
+    <div class="flex flex-wrap justify-end gap-2">
       <p-button
         type="button"
         label="Cancel"

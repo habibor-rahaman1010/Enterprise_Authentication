@@ -1,10 +1,15 @@
-<div class="register">
-  <div class="register__theme"><app-theme-toggle /></div>
+<div class="relative grid min-h-screen place-items-center p-6">
+  <div class="absolute top-4 right-4"><app-theme-toggle /></div>
 
-  <form class="register__card surface-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <div class="register__brand"><i class="pi pi-user-plus"></i></div>
-    <h1>Create your account</h1>
-    <p class="muted">Register for the ERP console</p>
+  <form
+    class="flex w-full max-w-[420px] flex-col gap-4 rounded-border border border-surface bg-surface-0 p-8 dark:bg-surface-900"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    novalidate
+  >
+    <div class="text-[2rem] text-primary"><i class="pi pi-user-plus"></i></div>
+    <h1 class="text-2xl font-bold">Create your account</h1>
+    <p class="-mt-2 text-muted-color">Register for the ERP console</p>
 
     @if (errorMessage(); as message) {
       <p-message severity="error" size="small">{{ message }}</p-message>
@@ -13,8 +18,8 @@
       <p-message severity="success" size="small">{{ message }}</p-message>
     }
 
-    <div class="field">
-      <label for="registerUserName">User name</label>
+    <div class="flex flex-col gap-1.5">
+      <label for="registerUserName" class="text-sm font-medium">User name</label>
       <input
         pInputText
         id="registerUserName"
@@ -23,14 +28,16 @@
         [fluid]="true"
       />
       @if (userNameErrorText(form.controls.userName); as message) {
-        <small class="error">{{ message }}</small>
+        <small class="text-xs text-red-500">{{ message }}</small>
       } @else {
-        <small class="hint">3–150 characters: letters, digits and . _ @ -</small>
+        <small class="text-xs text-muted-color"
+          >3–150 characters: letters, digits and . _ @ -</small
+        >
       }
     </div>
 
-    <div class="field">
-      <label for="registerPassword">Password</label>
+    <div class="flex flex-col gap-1.5">
+      <label for="registerPassword" class="text-sm font-medium">Password</label>
       <p-password
         inputId="registerPassword"
         formControlName="password"
@@ -40,12 +47,12 @@
         autocomplete="new-password"
       />
       @if (passwordErrorText(form.controls.password); as message) {
-        <small class="error">{{ message }}</small>
+        <small class="text-xs text-red-500">{{ message }}</small>
       }
     </div>
 
-    <div class="field">
-      <label for="confirmPassword">Confirm password</label>
+    <div class="flex flex-col gap-1.5">
+      <label for="confirmPassword" class="text-sm font-medium">Confirm password</label>
       <p-password
         inputId="confirmPassword"
         formControlName="confirmPassword"
@@ -57,10 +64,10 @@
       @if (
         form.controls.confirmPassword.touched && form.controls.confirmPassword.hasError('required')
       ) {
-        <small class="error">Please confirm your password.</small>
+        <small class="text-xs text-red-500">Please confirm your password.</small>
       }
       @if (form.controls.confirmPassword.touched && form.hasError('mismatch')) {
-        <small class="error">Passwords do not match.</small>
+        <small class="text-xs text-red-500">Passwords do not match.</small>
       }
     </div>
 
@@ -71,6 +78,11 @@
       [loading]="submitting()"
       [fluid]="true"
     />
-    <p class="register__login-link">Already have an account? <a routerLink="/login">Sign in</a></p>
+    <p class="text-center text-sm">
+      Already have an account?
+      <a routerLink="/login" class="font-semibold text-primary no-underline hover:underline"
+        >Sign in</a
+      >
+    </p>
   </form>
 </div>

@@ -16,13 +16,22 @@ import { InputText } from 'primeng/inputtext';
 import { MultiSelect } from 'primeng/multiselect';
 import { ToggleSwitch } from 'primeng/toggleswitch';
 import { NotificationService } from '../../../core/services/notification.service';
+import { FormSkeletonComponent } from '../../../shared/components/form-skeleton.component';
 import { RoleGroupsApi } from '../data-access/role-groups-api.service';
 import { RolesApi } from '../data-access/roles-api.service';
 import { RoleListItem } from '../models/authorization.models';
 
 @Component({
   selector: 'app-role-group-form',
-  imports: [ReactiveFormsModule, RouterLink, Button, InputText, MultiSelect, ToggleSwitch],
+  imports: [
+    FormSkeletonComponent,
+    ReactiveFormsModule,
+    RouterLink,
+    Button,
+    InputText,
+    MultiSelect,
+    ToggleSwitch,
+  ],
   templateUrl: './role-group-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

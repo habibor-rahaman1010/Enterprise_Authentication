@@ -17,12 +17,14 @@ import { Textarea } from 'primeng/textarea';
 import { ToggleSwitch } from 'primeng/toggleswitch';
 import { NotificationService } from '../../../core/services/notification.service';
 import { PermissionMatrixComponent } from '../components/permission-matrix.component';
+import { FormSkeletonComponent } from '../../../shared/components/form-skeleton.component';
 import { RolesApi } from '../data-access/roles-api.service';
 import { RolePermissionInput } from '../models/authorization.models';
 
 @Component({
   selector: 'app-role-form',
   imports: [
+    FormSkeletonComponent,
     ReactiveFormsModule,
     RouterLink,
     Button,

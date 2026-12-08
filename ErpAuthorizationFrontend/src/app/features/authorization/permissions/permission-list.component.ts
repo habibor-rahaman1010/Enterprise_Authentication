@@ -6,12 +6,20 @@ import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
 import { TableModule } from 'primeng/table';
+import { SkeletonCellComponent } from '../../../shared/components/skeleton-cell.component';
 import { pagedList } from '../../../shared/utils/paged-list';
 import { PermissionsApi } from '../data-access/permissions-api.service';
 
 @Component({
   selector: 'app-permission-list',
-  imports: [ReactiveFormsModule, TableModule, InputText, IconField, InputIcon],
+  imports: [
+    ReactiveFormsModule,
+    TableModule,
+    SkeletonCellComponent,
+    InputText,
+    IconField,
+    InputIcon,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './permission-list.component.html',
 })

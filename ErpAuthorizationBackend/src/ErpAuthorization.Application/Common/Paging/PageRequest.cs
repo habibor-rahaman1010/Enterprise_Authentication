@@ -34,8 +34,7 @@ public abstract class PageRequest
 /// </summary>
 public sealed class PagedQuery : PageRequest
 {
-    public PagedQuery()
-        : base(defaultPageSize: 10)
+    public PagedQuery() : base(defaultPageSize: 10)
     {
     }
 

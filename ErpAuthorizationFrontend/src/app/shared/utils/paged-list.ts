@@ -3,6 +3,14 @@ import { Observable, Subscription, finalize } from 'rxjs';
 import type { TableLazyLoadEvent } from 'primeng/table';
 import { PagedQuery, PagedResult } from '../models/paged.models';
 
+/** Maximum number of skeleton rows shown while a table loads. */
+export const MAX_SKELETON_ROWS = 10;
+
+/** `[0, 1, ..., n-1]` for `@for` loops in a table's #loadingbody template. */
+export function skeletonRowsFor(count: number): number[] {
+  return Array.from({ length: Math.min(Math.max(count, 1), MAX_SKELETON_ROWS) }, (_, i) => i);
+}
+
 /**
  * Signal-based state holder for a server-side paginated PrimeNG table (<p-table [lazy]="true">).
  * Generic over the query type so screens can add their own filters (e.g. audit log: action, date range).
@@ -46,8 +54,15 @@ export function pagedList<T, Q extends PagedQuery = PagedQuery>(
   };
   destroyRef.onDestroy(() => subscription?.unsubscribe());
 
+  /** Rows to render: empty while loading so the table shows only its skeleton (#loadingbody). */
+  const displayItems = computed(() => (loading() ? [] : items()));
+  /** One entry per skeleton row: as many as the page holds, capped so the table does not jump. */
+  const skeletonRows = computed(() => skeletonRowsFor(query().pageSize));
+
   return {
     items,
+    displayItems,
+    skeletonRows,
     totalCount,
     loading,
     query,

@@ -73,7 +73,7 @@ const NAVIGATION: NavGroup[] = [
     ThemeToggleComponent,
   ],
   templateUrl: './main-layout.component.html',
-  styleUrl: './main-layout.component.scss',
+  host: { class: 'block min-h-screen' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MainLayoutComponent {

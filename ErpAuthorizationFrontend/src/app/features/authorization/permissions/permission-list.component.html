@@ -1,13 +1,15 @@
-<div class="page">
-  <div class="page-header">
+<div class="mx-auto flex max-w-7xl flex-col gap-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h1>Permissions</h1>
-      <p>The permission catalog that roles are built from (read-only).</p>
+      <h1 class="text-2xl font-semibold">Permissions</h1>
+      <p class="mt-1 text-sm text-muted-color">
+        The permission catalog that roles are built from (read-only).
+      </p>
     </div>
   </div>
-  <div class="surface-card">
-    <div class="toolbar">
-      <p-iconfield class="grow">
+  <div class="rounded-border border border-surface bg-surface-0 p-5 dark:bg-surface-900">
+    <div class="mb-4 flex flex-wrap items-center gap-3">
+      <p-iconfield class="grow basis-60">
         <p-inputicon class="pi pi-search" />
         <input
           pInputText
@@ -19,10 +21,11 @@
       </p-iconfield>
     </div>
     <p-table
-      [value]="list.items()"
+      [value]="list.displayItems()"
       [lazy]="true"
       (onLazyLoad)="list.onLazyLoad($event)"
       [loading]="list.loading()"
+      [showLoader]="false"
       [paginator]="true"
       [rows]="list.query().pageSize"
       [first]="list.first()"
@@ -43,17 +46,25 @@
       >
       <ng-template #body let-p>
         <tr>
-          <td class="mono">{{ p.permissionKey }}</td>
+          <td class="font-mono text-xs">{{ p.permissionKey }}</td>
           <td>{{ p.moduleName }}</td>
           <td>{{ p.resourceName }}</td>
           <td>{{ p.actionName }}</td>
         </tr>
       </ng-template>
+      <ng-template #loadingbody>
+        @for (row of list.skeletonRows(); track row) {
+          <tr>
+            <td appSkeletonCell="mono"></td>
+            <td appSkeletonCell></td>
+            <td appSkeletonCell></td>
+            <td appSkeletonCell></td>
+          </tr>
+        }
+      </ng-template>
       <ng-template #emptymessage
         ><tr>
-          <td colspan="4" class="muted" style="text-align: center; padding: 2rem">
-            No permissions found.
-          </td>
+          <td colspan="4" class="p-8 text-center text-muted-color">No permissions found.</td>
         </tr></ng-template
       >
     </p-table>

@@ -1,0 +1,22 @@
+/*
+ * Global styles: Tailwind CSS v4 entry point (the only global stylesheet besides primeicons).
+ * Style components with Tailwind utility classes in their templates, not with component stylesheets.
+ *
+ * Layer order: PrimeNG styles live in the "primeng" layer (see app.config.ts -> cssLayer),
+ * declared before Tailwind's "components" and "utilities" layers, so Tailwind utility
+ * classes can override PrimeNG component styles.
+ */
+@layer theme, base, primeng, components, utilities;
+
+@import 'tailwindcss';
+
+/* Utilities mapped to the PrimeNG theme: bg-primary, bg-surface-0, border-surface, text-muted-color, ... */
+@import 'tailwindcss-primeui';
+
+/* Same dark-mode switch as PrimeNG / ThemeService: the .app-dark class on <html>. */
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@theme {
+  --font-sans:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}

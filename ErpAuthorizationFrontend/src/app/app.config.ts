@@ -46,7 +46,14 @@ export const appConfig: ApplicationConfig = {
     ),
     providePrimeNG({
       ripple: true,
-      theme: { preset: ErpPreset, options: { darkModeSelector: '.app-dark' } },
+      theme: {
+        preset: ErpPreset,
+        options: {
+          darkModeSelector: '.app-dark',
+          // Put PrimeNG in its own CSS layer (order declared in src/tailwind.css) so Tailwind utilities can override it.
+          cssLayer: { name: 'primeng', order: 'theme, base, primeng' },
+        },
+      },
     }),
     MessageService,
     ConfirmationService,

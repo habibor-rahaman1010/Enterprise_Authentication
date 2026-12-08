@@ -1,10 +1,15 @@
-<div class="login">
-  <div class="login__theme"><app-theme-toggle /></div>
+<div class="relative grid min-h-screen place-items-center p-6">
+  <div class="absolute top-4 right-4"><app-theme-toggle /></div>
 
-  <form class="login__card surface-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <div class="login__brand"><i class="pi pi-building"></i></div>
-    <h1>Welcome back</h1>
-    <p class="muted">Sign in to the ERP console</p>
+  <form
+    class="flex w-full max-w-[400px] flex-col gap-4 rounded-border border border-surface bg-surface-0 p-8 dark:bg-surface-900"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    novalidate
+  >
+    <div class="text-[2rem] text-primary"><i class="pi pi-building"></i></div>
+    <h1 class="text-2xl font-bold">Welcome back</h1>
+    <p class="-mt-2 text-muted-color">Sign in to the ERP console</p>
 
     @if (notice; as n) {
       <p-message [severity]="n.severity" size="small">{{ n.text }}</p-message>
@@ -13,8 +18,8 @@
       <p-message severity="error" size="small">{{ message }}</p-message>
     }
 
-    <div class="field">
-      <label for="userName">User name</label>
+    <div class="flex flex-col gap-1.5">
+      <label for="userName" class="text-sm font-medium">User name</label>
       <input
         pInputText
         id="userName"
@@ -23,12 +28,12 @@
         [fluid]="true"
       />
       @if (form.controls.userName.touched && form.controls.userName.hasError('required')) {
-        <small class="error">User name is required.</small>
+        <small class="text-xs text-red-500">User name is required.</small>
       }
     </div>
 
-    <div class="field">
-      <label for="password">Password</label>
+    <div class="flex flex-col gap-1.5">
+      <label for="password" class="text-sm font-medium">Password</label>
       <p-password
         inputId="password"
         formControlName="password"
@@ -38,7 +43,7 @@
         autocomplete="current-password"
       />
       @if (form.controls.password.touched && form.controls.password.hasError('required')) {
-        <small class="error">Password is required.</small>
+        <small class="text-xs text-red-500">Password is required.</small>
       }
     </div>
 
@@ -49,8 +54,11 @@
       [loading]="submitting()"
       [fluid]="true"
     />
-    <p class="login__register-link">
-      Don't have an account? <a routerLink="/register">Create account</a>
+    <p class="text-center text-sm">
+      Don't have an account?
+      <a routerLink="/register" class="font-semibold text-primary no-underline hover:underline"
+        >Create account</a
+      >
     </p>
   </form>
 </div>

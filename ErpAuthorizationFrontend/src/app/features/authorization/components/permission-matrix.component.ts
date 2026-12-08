@@ -5,6 +5,7 @@ import {
   computed,
   forwardRef,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -15,6 +16,8 @@ import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
 import { TableModule } from 'primeng/table';
+import { SkeletonCellComponent } from '../../../shared/components/skeleton-cell.component';
+import { MAX_SKELETON_ROWS, skeletonRowsFor } from '../../../shared/utils/paged-list';
 import { PermissionsApi } from '../data-access/permissions-api.service';
 import {
   DATA_SCOPES,
@@ -29,7 +32,16 @@ import {
  */
 @Component({
   selector: 'app-permission-matrix',
-  imports: [FormsModule, TableModule, Checkbox, Select, InputText, IconField, InputIcon],
+  imports: [
+    FormsModule,
+    TableModule,
+    Checkbox,
+    Select,
+    InputText,
+    IconField,
+    InputIcon,
+    SkeletonCellComponent,
+  ],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -44,7 +56,13 @@ export class PermissionMatrixComponent implements ControlValueAccessor {
   private readonly permissionsApi = inject(PermissionsApi);
 
   protected readonly scopes: DataScope[] = [...DATA_SCOPES];
+  /** Set by the parent while the value to edit is still loading (e.g. the role on the edit page). */
+  readonly pending = input(false);
+
   protected readonly loading = signal(true);
+  /** Show the skeleton while the permission catalog or the parent's record is loading. */
+  protected readonly busy = computed(() => this.loading() || this.pending());
+  protected readonly skeletonRows = skeletonRowsFor(MAX_SKELETON_ROWS);
   protected readonly filter = signal('');
   protected readonly disabled = signal(false);
   private readonly all = signal<PermissionListItem[]>([]);

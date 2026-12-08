@@ -15,6 +15,7 @@ import { AuthStore } from '../../../core/auth/auth.store';
 import { Permissions } from '../../../core/auth/permissions';
 import { AuthorizationRealtimeService } from '../../../core/realtime/authorization-realtime.service';
 import { NotificationService } from '../../../core/services/notification.service';
+import { SkeletonCellComponent } from '../../../shared/components/skeleton-cell.component';
 import { pagedList } from '../../../shared/utils/paged-list';
 import { UsersApi } from '../data-access/users-api.service';
 import { UserListItem } from '../models/authorization.models';
@@ -29,6 +30,7 @@ import { UserEditDialogComponent } from './user-edit-dialog.component';
     DatePipe,
     ReactiveFormsModule,
     TableModule,
+    SkeletonCellComponent,
     Button,
     Tag,
     InputText,

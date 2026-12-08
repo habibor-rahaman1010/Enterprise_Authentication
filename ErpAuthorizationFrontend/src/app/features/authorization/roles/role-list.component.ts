@@ -13,13 +13,24 @@ import { Tag } from 'primeng/tag';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { Permissions } from '../../../core/auth/permissions';
 import { AuthorizationRealtimeService } from '../../../core/realtime/authorization-realtime.service';
+import { SkeletonCellComponent } from '../../../shared/components/skeleton-cell.component';
 import { pagedList } from '../../../shared/utils/paged-list';
 import { RolesApi } from '../data-access/roles-api.service';
 import { STATUS_FILTER_OPTIONS } from '../models/status-filter';
 
 @Component({
   selector: 'app-role-list',
-  imports: [ReactiveFormsModule, TableModule, Button, Tag, InputText, IconField, InputIcon, Select],
+  imports: [
+    ReactiveFormsModule,
+    TableModule,
+    SkeletonCellComponent,
+    Button,
+    Tag,
+    InputText,
+    IconField,
+    InputIcon,
+    Select,
+  ],
   templateUrl: './role-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
